@@ -49,4 +49,56 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    from tenacity import before_sleep_log
+    
+    # Step 2: Record start time for duration measurement
+    start_time = time.time()
+    
+    # Step 3-7: Define inner function with retry logic
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=1, max=4),
+        before_sleep=before_sleep_log(logger, logging.INFO),
+        reraise=True
+    )
+    def _make_call():
+        """Make the actual Gemini API call with retry logic."""
+        # Step 3: Create client and call generate_content
+        client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=message_text,
+            config=types.GenerateContentConfig(system_instruction=system_instruction)
+        )
+        
+        # Step 4: Extract reply text (empty string if none)
+        reply_text = getattr(response, "text", "")
+        
+        # Step 5: Extract and rename token counts
+        usage = response.usage_metadata
+        usage_dict = {
+            "input_tokens": usage.prompt_token_count,
+            "output_tokens": usage.candidates_token_count,
+            "total_tokens": usage.total_token_count
+        }
+        
+        # Step 6: Return both values
+        return reply_text, usage_dict
+    
+    # Step 8: Call with error handling
+    try:
+        reply, usage_metadata = _make_call()
+    except Exception as e:
+        # After 3 failed attempts, raise our custom error
+        logger.error(f"All retry attempts failed: {e}")
+        raise GeminiAPIError("Gemini API unavailable after 3 attempts")
+    
+    # Step 9: Calculate duration
+    duration = time.time() - start_time
+    
+    # Step 10: Return the complete response dict
+    return {
+        "reply": reply,
+        "usage_metadata": usage_metadata,
+        "duration": duration
+    }
