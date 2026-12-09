@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. I have kept components separate so that they are easy to handle and manage. So the tools, the server, the chat page are kept separate.
 2.
 3.
-4.
-5.
+4. If it fails, the system tries 3 times with the time intervals of 1 second, 2 seconds, and 4 seconds and if it fails further, it shows a friendly message of crashing.
+5. We have used dummy data and it is passed separately rather than taking it from the chat.
 6.
-7.
-8.
+7. Each response takes input, output tokens, total tokens and total time take. Here, we have total tokens and total time taken.
+8. I worked through the module step wise, and used Kiro to help me and check the codes within the tests. Here, we implemented the Geminin API call in gemini_client.py.
