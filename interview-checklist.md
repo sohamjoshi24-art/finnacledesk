@@ -37,9 +37,14 @@ For each question, write two or three sentences in your own words, with one real
 
 1. I have kept components separate so that they are easy to handle and manage. So the tools, the server, the chat page are kept separate. - Module 3a ---> I build the expense claim tool in finnacle_mcp_server, server.py provided the basic server setup was given. Here chat sends message to handler which is connected to mcp server through the mcp_runtime.py
 2. The AI gets the answers from the list of rules that are given and it also displays the rule that it has referred while answering which sugessts the accuracy of the system.
-3. Module 3a ---> We have implemented the system such that it does not accept any else's claim and uses the the data in metadata.
+3. Module 3a ---> We have implemented the system such that it does not accept any else's claim and uses the the data in metadata. 
+Module 4 ---> The AI cannot decide whether to approve or not, it sends the requests to manager for verification.
 4. If it fails, the system tries 3 times with the time intervals of 1 second, 2 seconds, and 4 seconds and if it fails further, it shows a friendly message of crashing. 
 5. We have used dummy data and it is passed separately rather than taking it from the chat. Module 3a ---> It uses dummy employee data stored in csv files and identifies the user from the metadata.
-6. We have used the vector and cosine rule which helps us determine the closest rule and then approving the top matches.    
+6. We have used the vector and cosine rule which helps us determine the closest rule and then approving the top matches. 
+Module 4 ---> I used a set of (vendor, date) pairs to quickly identify duplicate claims. I also used date comparisons to check the 30-day limit.   
 7. Each response takes input, output tokens, total tokens and total time take. Here, we have total tokens and total time taken.
-8. I worked through the module step wise, and used Kiro to help me and check the codes within the tests. Here, we implemented the Geminin API call in gemini_client.py. Module 3a ---> We built get_my_expense_claims with the help of Kiro and implemented the test cases.
+Module 4 ---> The exact cost can be determined using langsmith.
+8. I worked through the module step wise, and used Kiro to help me and check the codes within the tests. Here, we implemented the Geminin API call in gemini_client.py. 
+Module 3a ---> We built get_my_expense_claims with the help of Kiro and implemented the test cases.
+Module 4 ---> I implemented decide_claim() in claim_rules.py to check meal limits, deadlines and duplicates. I used Kiro for help and tested the code to make sure everything worked.
