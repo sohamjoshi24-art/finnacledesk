@@ -40,6 +40,6 @@ For each question, write two or three sentences in your own words, with one real
 3.
 4. If it fails, the system tries 3 times with the time intervals of 1 second, 2 seconds, and 4 seconds and if it fails further, it shows a friendly message of crashing.
 5. We have used dummy data and it is passed separately rather than taking it from the chat.
-6. We have used the vector and cosine rule which helps us determine the closest rule and then approving the top matches.
+6. We have used the vector and cosine rule which helps us determine the closest rule and then approving the top matches.    
 7. Each response takes input, output tokens, total tokens and total time take. Here, we have total tokens and total time taken.
 8. I worked through the module step wise, and used Kiro to help me and check the codes within the tests. Here, we implemented the Geminin API call in gemini_client.py.
