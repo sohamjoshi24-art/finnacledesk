@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. I have kept components separate so that they are easy to handle and manage. So the tools, the server, the chat page are kept separate.
+1. I have kept components separate so that they are easy to handle and manage. So the tools, the server, the chat page are kept separate. - Module 3a ---> I build the expense claim tool in finnacle_mcp_server, server.py provided the basic server setup was given. Here chat sends message to handler which is connected to mcp server through the mcp_runtime.py
 2. The AI gets the answers from the list of rules that are given and it also displays the rule that it has referred while answering which sugessts the accuracy of the system.
-3.
-4. If it fails, the system tries 3 times with the time intervals of 1 second, 2 seconds, and 4 seconds and if it fails further, it shows a friendly message of crashing.
-5. We have used dummy data and it is passed separately rather than taking it from the chat.
+3. Module 3a ---> We have implemented the system such that it does not accept any else's claim and uses the the data in metadata.
+4. If it fails, the system tries 3 times with the time intervals of 1 second, 2 seconds, and 4 seconds and if it fails further, it shows a friendly message of crashing. 
+5. We have used dummy data and it is passed separately rather than taking it from the chat. Module 3a ---> It uses dummy employee data stored in csv files and identifies the user from the metadata.
 6. We have used the vector and cosine rule which helps us determine the closest rule and then approving the top matches.    
 7. Each response takes input, output tokens, total tokens and total time take. Here, we have total tokens and total time taken.
-8. I worked through the module step wise, and used Kiro to help me and check the codes within the tests. Here, we implemented the Geminin API call in gemini_client.py.
+8. I worked through the module step wise, and used Kiro to help me and check the codes within the tests. Here, we implemented the Geminin API call in gemini_client.py. Module 3a ---> We built get_my_expense_claims with the help of Kiro and implemented the test cases.
