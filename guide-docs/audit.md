@@ -243,3 +243,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Done:** Implemented guard.refusal_for() and agent.answer(), all tests pass.
 **Decision:** Updating guide state and moving to Finish.
 
+## Finish, 2026-12-10T14:37:04Z
+**Student said:** (commit requested)
+**Done:** Updated guide-state.md and audit.md, ran key check (found nothing), committed 8 files.
+**Decision:** Module 3b complete.
+
