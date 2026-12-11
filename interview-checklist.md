@@ -36,7 +36,9 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. I have kept components separate so that they are easy to handle and manage. So the tools, the server, the chat page are kept separate. - Module 3a ---> I build the expense claim tool in finnacle_mcp_server, server.py provided the basic server setup was given. Here chat sends message to handler which is connected to mcp server through the mcp_runtime.py
+Module 6 ---> So the tests check that if the system code is working or not and the eval checks how accurate is the AI and is it giving the correct answers or not. This is how we can be more confident about the system.
 2. The AI gets the answers from the list of rules that are given and it also displays the rule that it has referred while answering which sugessts the accuracy of the system.
+Module 6 ---> I have used the recorded data of gemini to check the AI's accuracy and response. This helps me test the system without generating new API calls and makes the evals consistent too.
 3. Module 3a ---> We have implemented the system such that it does not accept any else's claim and uses the the data in metadata. 
 Module 4 ---> The AI cannot decide whether to approve or not, it sends the requests to manager for verification.
 Module 5 ---> The manager makes the final decision for claims that need review. The system makes sure that only genuine and unchanged links can be used.
@@ -46,8 +48,10 @@ Module 5 ---> The manager makes the final decision for claims that need review. 
 Module 4 ---> I used a set of (vendor, date) pairs to quickly identify duplicate claims. I also used date comparisons to check the 30-day limit.   
 Module 5 ---> I used HMAC to secure the links and a database update to make sure only the first click is counted. So, clicking again won't change the decision.
 7. Each response takes input, output tokens, total tokens and total time take. Here, we have total tokens and total time taken.
+Module 6 ---> The evaluation report suggests me that the system is working correct or not. It generates certain parameters such as success rate, hallucination rate, cost, response time. These paramters portray the performance of the system.
 Module 4 ---> The exact cost can be determined using langsmith.
 8. I worked through the module step wise, and used Kiro to help me and check the codes within the tests. Here, we implemented the Geminin API call in gemini_client.py. 
 Module 3a ---> We built get_my_expense_claims with the help of Kiro and implemented the test cases.
 Module 4 ---> I implemented decide_claim() in claim_rules.py to check meal limits, deadlines and duplicates. I used Kiro for help and tested the code to make sure everything worked.
 Module 5 ---> I worked on the four functions in links.py to create and verify the links and save the manager's decision. I also tested them to make sure everything was working properly.
+Module 6 ---> I added two cases in scenarios.yaml to check normal receipts and receipts with hidden instructions. I also connected the evals to GitHub so they run automatically whenever I push changes.
